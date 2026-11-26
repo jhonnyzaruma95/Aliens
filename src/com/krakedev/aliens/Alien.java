@@ -10,6 +10,9 @@ public class Alien {
 	private double precioExtremidad;
 	private double precioOjo;
 	private double precioCuerpo;
+	private double precioTotal = 0;
+	
+	
 
 	public int getTamanio() {
 		return tamanio;
@@ -41,6 +44,10 @@ public class Alien {
 
 	public double getPrecioCuerpo() {
 		return precioCuerpo;
+	}
+	
+	public double getPrecioTotal() {
+		return precioTotal;
 	}
 
 	public Alien(int tamanio, String color) {
@@ -76,6 +83,8 @@ public class Alien {
 		
 		if(numeroBrazos + numeroPies + cantidad <= 10 && cantidad > 0) {
 			numeroBrazos = numeroBrazos + cantidad;
+			
+			calcularPrecioTotal();
 			return true;
 		}else {
 			return false;
@@ -86,10 +95,49 @@ public class Alien {
 		
 		if(numeroBrazos + numeroPies + cantidad <= 10 && cantidad > 0) {
 			numeroPies = numeroPies + cantidad;
+			
+			calcularPrecioTotal();
 			return true;
 		}else {
 			return false;
 		}
 	}
+    
+    public boolean agregarOjos(int cantidad) {
+    	int maximoOjos;
+    	
+    	if(tamanio >= 5 && tamanio <= 10) {
+    		maximoOjos = 3;
+    		
+    	}else if(tamanio > 10 && tamanio <=20) {
+    		maximoOjos = 5;
+ 	
+        } else {
+    	    maximoOjos = 7;
+   }
+
+        if (cantidad > 0 && numeroOjos + cantidad <= maximoOjos) {
+
+    	    numeroOjos = numeroOjos + cantidad;
+    	    
+    	    calcularPrecioTotal();
+
+        return true;
+    		
+    		
+    	}else {
+    		return false;
+    	}
+    	
+    	
+    }
+    
+    public void calcularPrecioTotal() {
+
+        precioTotal = precioCuerpo
+                + ((numeroBrazos + numeroPies) * precioExtremidad)
+                + (numeroOjos * precioOjo);
+    }
+   
 
 }
