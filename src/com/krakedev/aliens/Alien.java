@@ -71,5 +71,25 @@ public class Alien {
 		System.out.println(mensaje);
 
 	}
+	
+	public boolean agregarBrazos(int cantidad) {
+		
+		if(numeroBrazos + numeroPies + cantidad <= 10 && cantidad > 0) {
+			numeroBrazos = numeroBrazos + cantidad;
+			return true;
+		}else {
+			return false;
+		}
+	}
+	
+    public boolean agregarPiernas(int cantidad) {
+		
+		if(numeroBrazos + numeroPies + cantidad <= 10 && cantidad > 0) {
+			numeroPies = numeroPies + cantidad;
+			return true;
+		}else {
+			return false;
+		}
+	}
 
 }
