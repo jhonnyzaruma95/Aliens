@@ -57,14 +57,14 @@ public class Alien {
 
 		this.precioCuerpo = this.tamanio * 0.20;
 		this.precioExtremidad = this.tamanio * 0.10;
-		this.precioOjo = this.tamanio * 0.5;
+		this.precioOjo = this.tamanio * 0.05;
 	}
 
 	public void imprimir() {
 		String mensaje;
 
 		mensaje = "Tamanio: " + tamanio + " , Color: " + color + " , Numero de ojos: " + numeroOjos
-				+ " , Nunmero de brazos: " + numeroBrazos + " , Numero de pies: " + numeroPies
+				+ " , Numero de brazos: " + numeroBrazos + " , Numero de pies: " + numeroPies
 				+ " , Precio de extremidad: " + precioExtremidad + " , Precio de ojo: " + precioOjo
 				+ " , Precio de cuerpo: " + precioCuerpo;
 
